@@ -1,52 +1,87 @@
-
 # AI Connect Support Desk
 
-A technical support desk built with React, TypeScript, and the TensorPass AI Connect SDK.
+A modern technical support help centre built with **React, TypeScript, Vite, and the TensorPass AI Connect SDK**.
 
-The application combines a searchable technical knowledge base, guided troubleshooting, browser-based support ticket management, and an optional AI-powered support assistant.
+<p align="center">
+  <a href="https://aiconnect-support-desk.vercel.app">
+    <strong>View Live Application →</strong>
+  </a>
+</p>
 
-## Features
+<p align="center">
+  <a href="https://github.com/komolafetemitope14/aiconnect-support-desk">GitHub Repository</a>
+  ·
+  <a href="https://aiconnect-support-desk.vercel.app">Live Demo</a>
+</p>
 
-- **Knowledge base:** Search technical support articles by title, keywords, summaries, and troubleshooting steps.
-- **Guided troubleshooting:** Follow practical instructions for common AI Connect development issues.
-- **Support tickets:** Create, view, and track support tickets in the browser.
-- **AI assistant:** Connect a supported AI account through TensorPass and ask technical questions.
-- **Knowledge-grounded AI:** The assistant can search the support knowledge base through an AI Connect read-only tool.
-- **Independent basic support:** Browse articles and create tickets without connecting an AI account.
-- **Lazy loading:** Load the AI assistant separately when visitors open that section.
-- **Automated tests:** Test knowledge-base search, support tools, and ticket storage.
+---
 
-## Technology
+## Application Preview
 
-- React 19
-- TypeScript
-- Vite
-- TensorPass AI Connect SDK
-- TensorPass AI Connect React
-- Node.js test runner
-- Oxlint
+![AI Connect Support Desk homepage](docs/images/support-desk-homepage.png)
 
-## Requirements
+*The AI Connect Support Desk homepage, featuring knowledge-base search, support categories, and workspace navigation.*
+
+## Overview
+
+AI Connect Support Desk is a support portal designed to help developers find answers to common AI Connect installation, integration, and troubleshooting questions.
+
+The application combines a searchable technical knowledge base, guided troubleshooting articles, support ticket submission, and an optional AI-powered support assistant.
+
+It demonstrates how the TensorPass AI Connect SDK can be integrated into a practical support workflow while keeping essential help-centre features available to visitors who have not connected an AI account.
+
+## Key Features
+
+- **Support dashboard:** A clean help-centre interface with workspace navigation and support categories.
+- **Knowledge base:** Search technical articles using keyword-based relevance scoring.
+- **Guided troubleshooting:** Step-by-step solutions for common installation, build, development-server, and testing problems.
+- **Support tickets:** Submit and view support requests using browser-based storage.
+- **AI support assistant:** An optional conversational support experience using the TensorPass AI Connect React integration.
+- **Knowledge-base tool:** A read-only `ToolSource` allows the AI assistant to search documented support articles.
+- **Accessible basic support:** Knowledge-base search and ticket features do not require an AI account connection.
+- **Automated validation:** Unit tests, linting, production builds, and GitHub Actions CI.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | User interface |
+| TypeScript | Type-safe development |
+| Vite | Development server and production bundling |
+| `@tensorpass/aiconnect` | TensorPass AI Connect SDK |
+| `@tensorpass/aiconnect-react` | React integration, provider, and hooks |
+| Node.js test runner | Automated unit testing |
+| Oxlint | Code quality and linting |
+| GitHub Actions | Continuous integration |
+| Vercel | Production hosting and deployment |
+
+## Getting Started
+
+### Prerequisites
 
 - Node.js 26 or newer
 - npm
+- Git
 
-## Getting started
-
-Clone the repository and enter the project directory:
+### 1. Clone the repository
 
 ```bash
-git clone <your-github-repository-url>
+git clone https://github.com/komolafetemitope14/aiconnect-support-desk.git
+```
+
+### 2. Enter the project directory
+
+```bash
 cd aiconnect-support-desk
 ```
 
-Install dependencies:
+### 3. Install dependencies
 
 ```bash
 npm ci
 ```
 
-Start the development server:
+### 4. Start the development server
 
 ```bash
 npm run dev
@@ -54,62 +89,64 @@ npm run dev
 
 Open the local URL printed by Vite in your browser.
 
-## AI Connect configuration
+## AI Connect Configuration
 
-The knowledge base and ticket features work without AI Connect configuration.
+The knowledge base, search, and ticket features work without AI Connect credentials.
 
-To configure the optional AI assistant, create a local environment file:
-
-```bash
-cp .env.example .env.local
-```
-
-Add the legitimate public TensorPass configuration values issued for your application:
+To configure the optional AI assistant integration, create a `.env.local` file in the project root:
 
 ```env
 VITE_TENSORPASS_SITE_KEY=
 VITE_TENSORPASS_DEV_ID=
 ```
 
-Do not invent credentials or commit `.env.local`.
+Add valid configuration values obtained through the appropriate TensorPass setup process.
 
-Environment variables prefixed with `VITE_` are exposed to the browser. Never put private API keys, passwords, or other secrets in these variables.
+Restart the development server after updating environment variables.
 
-Restart the development server after changing environment variables.
+**Security:** Never commit private credentials, tokens, or secrets. Variables prefixed with `VITE_` are exposed to browser-side code and must not contain private secrets.
 
-## How the AI integration works
+## How the AI Integration Works
 
-The AI assistant uses:
+The project uses the TensorPass AI Connect SDK and its React integration to provide an optional AI-assisted support experience.
 
-- `AiConnect` to initialize the TensorPass client.
-- `AiConnectProvider` to provide the AI connection context.
-- `useAiChat` to manage assistant conversations.
-- `ConnectButton` to let visitors connect a supported AI account.
-- A read-only `ToolSource` to search the local support knowledge base.
+A support knowledge-base tool is implemented using the SDK's `ToolSource` interface.
 
-The assistant is instructed to search support articles before answering technical questions, identify relevant article IDs, and avoid inventing undocumented solutions.
+The tool exposes a read-only operation:
 
-AI functionality depends on a supported account connection and valid application configuration. Basic support features remain available without it.
+`search_support_articles`
 
-## Support tickets and data storage
+When the assistant needs documented technical information, it can search the local knowledge base and use matching articles to formulate its response.
 
-This is a portfolio demonstration, not a production ticketing service.
+The assistant is instructed to:
 
-Support tickets are stored in the visitor's browser using local storage. They are not transmitted to a remote support team or synchronized between devices.
+- Prefer documented support articles when answering technical questions.
+- Reference relevant knowledge-base article IDs.
+- Avoid inventing undocumented commands or product behaviour.
+- Recommend submitting a support ticket when the available documentation does not answer the question.
 
-A production implementation would require a secure backend, authentication, authorization, and server-side ticket storage.
+The standard support features remain available even when an AI account has not been connected.
 
-## Project structure
+## Support Ticket Storage
+
+Support tickets are currently stored in the visitor's browser using `localStorage`.
+
+This keeps the demonstration lightweight and allows visitors to submit and view tickets without a separate database service.
+
+**Current limitation:** Tickets are stored locally in the browser where they were created. They are not synchronised between users or devices and do not yet provide a shared production ticket-management backend.
+
+## Project Structure
 
 ```text
 aiconnect-support-desk/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
-├── public/
+├── docs/
+│   └── images/
+│       └── support-desk-homepage.png
 ├── src/
 │   ├── components/
-│   │   ├── AIExperience.tsx
 │   │   └── AssistantPanel.tsx
 │   ├── data/
 │   │   └── articles.ts
@@ -117,72 +154,88 @@ aiconnect-support-desk/
 │   │   ├── searchArticles.ts
 │   │   ├── supportTools.ts
 │   │   └── ticketStorage.ts
-│   ├── App.tsx
-│   ├── App.css
-│   └── main.tsx
+│   └── App.tsx
 ├── tests/
 │   ├── searchArticles.test.ts
 │   ├── supportTools.test.ts
 │   └── ticketStorage.test.ts
 ├── .env.example
 ├── .gitignore
+├── index.html
 ├── package.json
-└── README.md
+├── README.md
+└── vite.config.ts
 ```
 
-## Available commands
+## Available Commands
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run lint` | Check code quality with Oxlint |
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the local development server |
+| `npm run lint` | Check the code for linting issues |
 | `npm test` | Run automated tests |
-| `npm run build` | Type-check and build the application |
-| `npm run preview` | Preview the production build |
+| `npm run build` | Type-check and build the production application |
 
-## Testing
+## Testing and Quality
 
-Run the automated tests:
+The project includes automated tests covering:
 
-```bash
-npm test
-```
+- Knowledge-base search and result matching.
+- Empty and unrelated search queries.
+- Support ticket creation and retrieval.
+- Ticket validation and corrupted storage data.
+- AI support-tool discovery and execution.
+- Empty queries and unknown support-tool requests.
 
-The test suite covers:
+The project has successfully passed its validation checks:
 
-- Knowledge-base search and relevance.
-- AI Connect support tool behavior.
-- Support ticket creation, retrieval, and validation.
+| Check | Result |
+|---|---|
+| Automated tests | 21 passed |
+| Lint | 0 warnings, 0 errors |
+| Production build | Successful |
+| GitHub Actions CI | Successful |
 
-Run all local project checks:
+GitHub Actions automatically runs linting, tests, and the production build when changes are pushed or pull requests are opened.
 
-```bash
-npm run lint
-npm test
-npm run build
-```
+## Deployment
 
-## Continuous integration
+The application is deployed to Vercel:
 
-GitHub Actions is configured to run the following checks on pushes and pull requests:
+**[https://aiconnect-support-desk.vercel.app](https://aiconnect-support-desk.vercel.app)**
 
-1. Install project dependencies.
-2. Run Oxlint.
-3. Run automated tests.
-4. Build the production application.
+The production deployment is connected to the repository's `main` branch. New pushes to `main` trigger production deployments.
 
-See `.github/workflows/ci.yml`.
+## Privacy and Security
 
-## Privacy and security
-
-- Never submit passwords, API keys, or private credentials in support questions or tickets.
-- Do not place private secrets in frontend environment variables.
-- The knowledge-base search tool is read-only.
-- Ticket data remains in local browser storage in this demonstration.
+- Basic support functionality does not require an AI account connection.
+- AI assistance is optional and depends on a supported account connection and valid configuration.
+- Support tickets are stored locally in the visitor's browser.
 - Local environment files are excluded from Git.
+- The knowledge-base search tool is read-only.
+- No private credentials should be committed to the repository.
 
-## Project purpose
+## Future Improvements
 
-This project demonstrates practical integration of the TensorPass AI Connect SDK into a usable technical support experience.
+Potential improvements include:
 
-It focuses on accessible troubleshooting, knowledge-grounded AI assistance, automated testing, and keeping essential support features available independently of AI account connectivity.
+- Backend ticket storage and synchronisation.
+- User authentication and ticket ownership.
+- Support-agent ticket management.
+- More knowledge-base articles and troubleshooting guides.
+- Additional integration and browser-level tests.
+- Support analytics and reporting.
+
+## Author
+
+**Temitope Komolafe**
+
+- GitHub: [@komolafetemitope14](https://github.com/komolafetemitope14)
+- Project: [AI Connect Support Desk](https://github.com/komolafetemitope14/aiconnect-support-desk)
+- Live application: [aiconnect-support-desk.vercel.app](https://aiconnect-support-desk.vercel.app)
+
+Built as a portfolio project demonstrating practical AI Connect SDK integration, technical support workflows, React and TypeScript development, automated testing, and production deployment.
+
+---
+
+*Built with React, TypeScript, Vite, and TensorPass AI Connect.*
