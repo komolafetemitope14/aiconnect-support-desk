@@ -18,7 +18,7 @@ A modern technical support help centre built with **React, TypeScript, Vite, and
 
 ## Application Preview
 
-![AI Connect Support Desk homepage](docs/images/support-desk-homepage.png)
+![AI Connect Support Desk homepage](desktop-101.png)
 
 *The AI Connect Support Desk homepage, featuring knowledge-base search, support categories, and workspace navigation.*
 
@@ -142,9 +142,6 @@ aiconnect-support-desk/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
-├── docs/
-│   └── images/
-│       └── support-desk-homepage.png
 ├── src/
 │   ├── components/
 │   │   └── AssistantPanel.tsx
@@ -159,6 +156,7 @@ aiconnect-support-desk/
 │   ├── searchArticles.test.ts
 │   ├── supportTools.test.ts
 │   └── ticketStorage.test.ts
+├── desktop-101.png
 ├── .env.example
 ├── .gitignore
 ├── index.html
